@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🐄 Lobola Calculator</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{min-height:100vh;background:linear-gradient(135deg,#1a0533 0%,#2d1b00 50%,#1a0533 100%);color:#fff;font-family:'Segoe UI',sans-serif;}
+  .nav{background:rgba(0,0,0,0.4);border-bottom:1px solid rgba(255,255,255,0.08);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+  .nav h1{font-size:20px;color:#fbbf24;}
+  .nav-btns{display:flex;gap:8px;}
+  .nav-btn{background:transparent;color:#aaa;border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:bold;cursor:pointer;}
+  .nav-btn.active{background:#fbbf24;color:#000;}
+  .container{max-width:480px;margin:0 auto;padding:24px 20px 60px;}
+  .screen{display:none;}
+  .screen.active{display:block;}
+  .hero{text-align:center;margin-bottom:28px;}
+  .hero .emoji{font-size:72px;}
+  .hero h2{font-size:30px;font-weight:900;color:#fbbf24;margin:8px 0 4px;}
+  .hero p{color:#ccc;font-size:16px;}
+  .card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:20px;margin-bottom:16px;}
+  label{display:block;margin-bottom:6px;color:#fbbf24;font-weight:bold;font-size:14px;}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.07);color:#fff;font-size:15px;}
+  input::placeholder{color:#888;}
+  .btn{display:block;width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:10px;text-align:center;}
+  .btn-gold{background:linear-gradient(135deg,#fbbf24,#f97316);color:#000;}
+  .btn-ghost{background:rgba(255,255,255,0.08);color:#fff;}
+  .btn-green{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;}
+  .progress-bar-bg{background:rgba(255,255,255,0.1);border-radius:10px;height:8px;overflow:hidden;margin-bottom:6px;}
+  .progress-bar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#fbbf24,#f97316);transition:width 0.4s;}
+  .progress-info{display:flex;justify-content:space-between;margin-bottom:6px;}
+  .progress-info span{color:#aaa;font-size:13px;}
+  .progress-info b{color:#fbbf24;font-size:13px;}
+  .q-card{text-align:center;padding:24px 20px;margin-bottom:20px;}
+  .q-emoji{font-size:48px;margin-bottom:10px;}
+  .q-text{font-size:19px;line-height:1.4;}
+  .q-her{color:#fbbf24;font-size:14px;margin-top:8px;}
+  .opt-btn{display:block;width:100%;padding:13px 16px;border-radius:14px;font-size:15px;cursor:pointer;margin-bottom:10px;text-align:left;border:2px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);color:#fff;transition:all 0.15s;}
+  .opt-btn:hover{background:rgba(251,191,36,0.2);border-color:#fbbf24;}
+  .result-cows{font-size:42px;margin-bottom:6px;}
+  .result-number{font-size:52px;font-weight:900;margin:6px 0;}
+  .result-zar{font-size:20px;color:#fbbf24;margin-bottom:10px;}
+  .score-bar-bg{background:rgba(0,0,0,0.3);border-radius:10px;height:12px;margin:14px 0 6px;overflow:hidden;}
+  .score-bar-fill{height:100%;border-radius:10px;transition:width 0.6s;}
+  .score-pct{color:#aaa;font-size:13px;text-align:center;}
+  .msg-card{border-radius:20px;padding:20px;margin-bottom:16px;}
+  .msg-text{font-size:16px;line-height:1.6;}
+  .save-section{margin-bottom:10px;}
+  .saved-ok{text-align:center;color:#34d399;padding:14px;background:rgba(52,211,153,0.1);border-radius:14px;margin-bottom:10px;}
+  .lb-item{display:flex;align-items:center;gap:14px;padding:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;margin-bottom:10px;}
+  .lb-rank{font-size:26px;width:36px;text-align:center;}
+  .lb-name{font-weight:bold;font-size:16px;}
+  .lb-date{color:#aaa;font-size:12px;}
+  .lb-cows{font-size:22px;font-weight:900;color:#fbbf24;}
+  .lb-zar{color:#888;font-size:12px;}
+  .lb-right{margin-left:auto;text-align:right;}
+  .tip-item{display:flex;gap:14px;align-items:flex-start;padding:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;margin-bottom:10px;}
+  .tip-emoji{font-size:26px;}
+  .tip-text{color:#ddd;line-height:1.6;font-size:15px;}
+  .empty{text-align:center;color:#888;padding:30px 0;}
+  .disclaimer{text-align:center;color:#666;font-size:13px;padding:14px;}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <h1>🐄 LobolaCalc</h1>
+  <div class="nav-btns">
+    <button class="nav-btn active" onclick="showScreen('home')">🏠</button>
+    <button class="nav-btn" onclick="showScreen('leaderboard')">🏆</button>
+    <button class="nav-btn" onclick="showScreen('tips')">📖</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div class="container">
+    <div class="hero">
+      <div class="emoji">🐄</div>
+      <h2>Lobola Calculator</h2>
+      <p>Find out how many cows she's worth! 😄</p>
+    </div>
+    <div class="card">
+      <label>Your name</label>
+      <input id="yourName" placeholder="Enter your name"/>
+    </div>
+    <div class="card">
+      <label>Her name (optional)</label>
+      <input id="herName" placeholder="Enter her name"/>
+    </div>
+    <button class="btn btn-gold" onclick="startQuiz()">🐄 Calculate Lobola Now!</button>
+    <button class="btn btn-ghost" onclick="showScreen('leaderboard')">🏆 View Leaderboard</button>
+    <button class="btn btn-ghost" onclick="showScreen('tips')">📖 Negotiation Tips</button>
+    <div class="disclaimer">😄 For fun & entertainment only. No actual cows were harmed!</div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+  <div class="container">
+    <div class="progress-info">
+      <span id="q-counter">Question 1 of 8</span>
+      <b id="q-pct">0%</b>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="card q-card">
+      <div class="q-emoji" id="q-emoji">🎓</div>
+      <div class="q-text" id="q-text">Loading...</div>
+      <div class="q-her" id="q-her"></div>
+    </div>
+    <div id="options-container"></div>
+    <button class="btn btn-ghost" id="back-btn" onclick="prevQuestion()" style="display:none">← Back</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="screen-result" class="screen">
+  <div class="container">
+    <div class="hero">
+      <div class="emoji">🐄</div>
+      <h2>Results Are In!</h2>
+      <p id="result-her-label"></p>
+    </div>
+    <div class="card" id="result-card" style="text-align:center;">
+      <div class="result-cows" id="result-cows-emoji"></div>
+      <div class="result-number" id="result-number"></div>
+      <div class="result-zar" id="result-zar"></div>
+      <div class="score-bar-bg"><div class="score-bar-fill" id="score-bar" style="width:0%"></div></div>
+      <div class="score-pct" id="score-pct"></div>
+    </div>
+    <div class="msg-card" id="msg-card">
+      <p class="msg-text" id="msg-text"></p>
+    </div>
+    <div id="save-section" class="card save-section">
+      <label>🏆 Save to Leaderboard</label>
+      <input id="saveNameInput" placeholder="Your name" style="margin-bottom:10px"/>
+      <button class="btn btn-gold" onclick="saveScore()">Save Score 🏆</button>
+    </div>
+    <div id="saved-ok" class="saved-ok" style="display:none">✅ Score saved to leaderboard!</div>
+    <button class="btn btn-green" onclick="shareWhatsApp()">📲 Share on WhatsApp</button>
+    <button class="btn btn-gold" onclick="startQuiz()">🔄 Calculate Again</button>
+    <button class="btn btn-ghost" onclick="showScreen('home')">🏠 Home</button>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="screen-leaderboard" class="screen">
+  <div class="container">
+    <div class="hero">
+      <div class="emoji">🏆</div>
+      <h2>Leaderboard</h2>
+      <p>Who paid the most cows? 🐄</p>
+    </div>
+    <div id="lb-list"></div>
+    <button class="btn btn-gold" onclick="showScreen('home')">🐄 Calculate Now</button>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div id="screen-tips" class="screen">
+  <div class="container">
+    <div class="hero">
+      <div class="emoji">📖</div>
+      <h2>Negotiation Tips</h2>
+      <p>How to negotiate lobola like a pro 💪</p>
+    </div>
+    <div id="tips-list"></div>
+    <button class="btn btn-gold" onclick="showScreen('home')">🐄 Calculate Lobola Now</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS=[
+  {id:"education",emoji:"🎓",label:"What is her education level?",options:[{label:"No matric",value:2},{label:"Matric",value:4},{label:"Diploma / Certificate",value:6},{label:"Degree",value:8},{label:"Masters / PhD",value:10}]},
+  {id:"employed",emoji:"💼",label:"Is she employed?",options:[{label:"Not employed",value:2},{label:"Part-time / Casual",value:4},{label:"Fully employed",value:7},{label:"Business owner / Boss",value:10}]},
+  {id:"cooking",emoji:"🍳",label:"How are her cooking skills?",options:[{label:"She burns water 😬",value:2},{label:"Basic — survives",value:4},{label:"Good home cooking",value:7},{label:"She can open a restaurant!",value:10}]},
+  {id:"respect",emoji:"🙏",label:"How respectful is she?",options:[{label:"Argues with everyone",value:1},{label:"Sometimes respectful",value:4},{label:"Very respectful",value:7},{label:"Absolute queen 👑",value:10}]},
+  {id:"family",emoji:"🏠",label:"How is her family background?",options:[{label:"Lots of drama 🎭",value:2},{label:"Normal family",value:5},{label:"Good stable family",value:7},{label:"Royal / highly respected",value:10}]},
+  {id:"beauty",emoji:"✨",label:"How would you rate her beauty?",options:[{label:"She has a great personality 😅",value:3},{label:"Pretty good!",value:5},{label:"Very beautiful",value:8},{label:"Stops traffic 😍",value:10}]},
+  {id:"children",emoji:"👶",label:"Does she have children from before?",options:[{label:"3 or more kids",value:2},{label:"2 kids",value:4},{label:"1 kid",value:6},{label:"No kids",value:9}]},
+  {id:"church",emoji:"🕊️",label:"Is she spiritual / religious?",options:[{label:"Not at all",value:3},{label:"Sometimes",value:5},{label:"Yes regularly",value:8},{label:"Church elder's daughter 😇",value:10}]},
+];
+
+const TIPS=[
+  {emoji:"🤝",tip:"Always negotiate with respect. Send mature well-spoken uncles to represent you."},
+  {emoji:"📅",tip:"Never rush lobola. Take time and build trust with both families first."},
+  {emoji:"💰",tip:"Agree on a realistic amount you can actually pay. Partial payment is common and accepted."},
+  {emoji:"🐄",tip:"Cows are symbolic — in cities cash equivalent is totally fine and normal."},
+  {emoji:"📝",tip:"Get everything agreed in writing between families to avoid future disputes."},
+  {emoji:"🙏",tip:"Involve elders from both sides. Their wisdom and blessing matters a lot."},
+  {emoji:"🎁",tip:"Bring gifts for the first visit (izipho) before serious negotiations begin."},
+  {emoji:"❤️",tip:"Remember — lobola is about uniting two families not just a transaction."},
+];
+
+const MESSAGES=[
+  {min:18,msg:"👑 ABSOLUTE ROYALTY! She is priceless! The ancestors are VERY pleased. Sell your car your house your goats — pay EVERYTHING!",color:"#fbbf24"},
+  {min:15,msg:"🔥 TOP TIER WIFE MATERIAL! This woman is a rare gem. Your family better start saving NOW. No negotiation!",color:"#f97316"},
+  {min:12,msg:"💍 She's a solid catch! Your in-laws will smile when they see this offer. Don't be stingy now!",color:"#34d399"},
+  {min:9,msg:"😏 Not bad not bad... She's good but there's room for negotiation. Bring some cows and a smile!",color:"#60a5fa"},
+  {min:6,msg:"😬 Hmm... Your uncle is going to have some STRONG opinions at the negotiations. Come prepared!",color:"#a78bfa"},
+  {min:3,msg:"💀 Bro... The in-laws might send you home. But love is love — maybe bring extra gifts! 😅",color:"#f87171"},
+  {min:0,msg:"🚨 The family called an emergency meeting. They want CASH not cows. Run? Or fight for love? 😂",color:"#ef4444"},
+];
+
+const COW_PRICE=8000;
+let step=0, answers={}, finalCows=0;
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  if(id==='leaderboard') renderLeaderboard();
+  if(id==='tips') renderTips();
+}
+
+function startQuiz(){
+  step=0; answers={};
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q=QUESTIONS[step];
+  const pct=Math.round((step/QUESTIONS.length)*100);
+  document.getElementById('q-counter').textContent=`Question ${step+1} of ${QUESTIONS.length}`;
+  document.getElementById('q-pct').textContent=pct+'%';
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('q-emoji').textContent=q.emoji;
+  document.getElementById('q-text').textContent=q.label;
+  const her=document.getElementById('herName').value;
+  document.getElementById('q-her').textContent=her?'Calculating for: '+her:'';
+  document.getElementById('back-btn').style.display=step>0?'block':'none';
+  const opts=document.getElementById('options-container');
+  opts.innerHTML='';
+  q.options.forEach(opt=>{
+    const b=document.createElement('button');
+    b.className='opt-btn';
+    b.textContent=opt.label;
+    b.onclick=()=>selectAnswer(opt.value);
+    opts.appendChild(b);
+  });
+}
+
+function selectAnswer(val){
+  answers[QUESTIONS[step].id]=val;
+  if(step<QUESTIONS.length-1){step++;renderQuestion();}
+  else showResult();
+}
+
+function prevQuestion(){if(step>0){step--;renderQuestion();}}
+
+function showResult(){
+  const total=Object.values(answers).reduce((a,b)=>a+b,0);
+  const max=QUESTIONS.length*10;
+  finalCows=Math.max(1,Math.round((total/max)*20));
+  const zar=(finalCows*COW_PRICE).toLocaleString();
+  const pct=Math.round((finalCows/20)*100);
+  const msgObj=MESSAGES.find(m=>finalCows>=m.min)||MESSAGES[MESSAGES.length-1];
+
+  document.getElementById('result-her-label').textContent=document.getElementById('herName').value?'Lobola for '+document.getElementById('herName').value:'';
+  document.getElementById('result-cows-emoji').textContent='🐄'.repeat(Math.min(finalCows,10))+(finalCows>10?` +${finalCows-10}`:'');
+  document.getElementById('result-number').textContent=finalCows+' COWS';
+  document.getElementById('result-number').style.color=msgObj.color;
+  document.getElementById('result-zar').textContent='≈ R'+zar;
+  document.getElementById('result-card').style.borderColor=msgObj.color;
+  document.getElementById('score-bar').style.width=pct+'%';
+  document.getElementById('score-bar').style.background=`linear-gradient(90deg,${msgObj.color},#fbbf24)`;
+  document.getElementById('score-pct').textContent=pct+'% / 100% Wife Material Score';
+  document.getElementById('msg-card').style.background=msgObj.color+'18';
+  document.getElementById('msg-card').style.border='1px solid '+msgObj.color+'44';
+  document.getElementById('msg-text').textContent=msgObj.msg;
+
+  const savedName=document.getElementById('yourName').value;
+  document.getElementById('saveNameInput').value=savedName;
+  document.getElementById('save-section').style.display='block';
+  document.getElementById('saved-ok').style.display='none';
+  showScreen('result');
+}
+
+function saveScore(){
+  const name=document.getElementById('saveNameInput').value.trim()||'Anonymous';
+  const lb=getLeaderboard();
+  lb.push({name,cows:finalCows,date:new Date().toLocaleDateString()});
+  lb.sort((a,b)=>b.cows-a.cows);
+  localStorage.setItem('lobola_lb',JSON.stringify(lb.slice(0,10)));
+  document.getElementById('save-section').style.display='none';
+  document.getElementById('saved-ok').style.display='block';
+}
+
+function getLeaderboard(){
+  try{return JSON.parse(localStorage.getItem('lobola_lb')||'[]');}catch{return[];}
+}
+
+function renderLeaderboard(){
+  const lb=getLeaderboard();
+  const el=document.getElementById('lb-list');
+  if(lb.length===0){el.innerHTML='<div class="empty">No scores yet! Be the first to calculate 🐄</div>';return;}
+  const ranks=['🥇','🥈','🥉'];
+  el.innerHTML=lb.map((e,i)=>`
+    <div class="lb-item">
+      <div class="lb-rank">${ranks[i]||'#'+(i+1)}</div>
+      <div><div class="lb-name">${e.name}</div><div class="lb-date">${e.date}</div></div>
+      <div class="lb-right"><div class="lb-cows">${e.cows} 🐄</div><div class="lb-zar">R${(e.cows*COW_PRICE).toLocaleString()}</div></div>
+    </div>`).join('');
+}
+
+function renderTips(){
+  document.getElementById('tips-list').innerHTML=TIPS.map(t=>`
+    <div class="tip-item"><div class="tip-emoji">${t.emoji}</div><div class="tip-text">${t.tip}</div></div>`).join('');
+}
+
+function shareWhatsApp(){
+  const her=document.getElementById('herName').value;
+  const zar=(finalCows*COW_PRICE).toLocaleString();
+  const msgObj=MESSAGES.find(m=>finalCows>=m.min)||MESSAGES[MESSAGES.length-1];
+  const text=`🐄 LOBOLA CALCULATOR RESULTS 🐄\n\n${her?'Her name: '+her+'\n':''}Lobola worth: *${finalCows} COWS* (R${zar})\n\n${msgObj.msg}\n\n💡 Calculate yours here 👉 https://lobola-calculator--sudaysibraahim1.replit.app/`;
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+
+renderTips();
+</script>
+</body>
+</html>
